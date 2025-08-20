@@ -47,6 +47,7 @@ However, developing and maintaining this tool (and everything that surrounds it)
  * [Functionality](#functionality)
  * [Screenshots](#screenshots)
  * [Installation](#installation)
+ * [Building from source](#building-from-source)
  * [Help and Documentation](#help-and-documentation)
  * [Articles](#articles)
  * [What it's not](#what-its-not)
@@ -152,6 +153,16 @@ After installing, the onboarding process will help you get everything configured
 [Click here to download the latest installer](https://github.com/LAB02-Research/HASS.Agent/releases/latest/download/HASS.Agent.Installer.exe)
 
 If you want to install manually, there are .zip packages available for every release. Read the [manual](https://hassagent.readthedocs.io/en/latest/installation/#2-manual) for more info.
+
+### Building from source
+
+To build HASS.Agent yourself you'll need the .NET 6 SDK on a Windows machine. Run:
+
+```powershell
+dotnet publish src/HASS.Agent.sln -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -o publish
+```
+
+The generated files in the `publish` folder contain a self-contained release. A GitHub Actions workflow is included to automate this build.
 
 ----
 
