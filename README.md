@@ -47,6 +47,7 @@ However, developing and maintaining this tool (and everything that surrounds it)
  * [Functionality](#functionality)
  * [Screenshots](#screenshots)
  * [Installation](#installation)
+ * [Building from source](#building-from-source)
  * [Help and Documentation](#help-and-documentation)
  * [Articles](#articles)
  * [What it's not](#what-its-not)
@@ -86,6 +87,7 @@ Summary of the core functions:
 
 * **Media Player**: use HASS.Agent as a mediaplayer device: see and control what's playing and send text-to-speech.
   - *This requires the installation of the [HASS.Agent integration](https://github.com/LAB02-Research/HASS.Agent-Integration)*.
+  - *Requires Windows 11 or later.*
 
 * **Quick Actions**: use a keyboard shortcut to quickly pull up a command interface, through which you can control Home Assistant entities - or, assign a keyboard shortcut to individual Quick Actions for even faster triggering.
 
@@ -151,6 +153,16 @@ After installing, the onboarding process will help you get everything configured
 [Click here to download the latest installer](https://github.com/LAB02-Research/HASS.Agent/releases/latest/download/HASS.Agent.Installer.exe)
 
 If you want to install manually, there are .zip packages available for every release. Read the [manual](https://hassagent.readthedocs.io/en/latest/installation/#2-manual) for more info.
+
+### Building from source
+
+To build HASS.Agent yourself you'll need the .NET 6 SDK on a Windows machine. Run:
+
+```powershell
+dotnet publish src/HASS.Agent.sln -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -o publish
+```
+
+The generated files in the `publish` folder contain a self-contained release. A GitHub Actions workflow is included to automate this build.
 
 ----
 
